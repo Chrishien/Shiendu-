@@ -1,0 +1,229 @@
+.terminal {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.lights {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.lights i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--red-deep);
+  border: 1px solid var(--line-strong);
+}
+
+.lights i:first-child {
+  background: var(--red);
+}
+
+.path {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.chips {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.chips span {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line-quiet);
+}
+
+.shortcutLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.shortcut {
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  transition:
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+}
+
+.shortcut:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: rgba(255, 31, 31, 0.1);
+}
+
+.clear {
+  color: var(--red-text);
+}
+
+/* Screen */
+.screen {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  height: 27rem;
+  padding: 1rem;
+  overflow-y: auto;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.banner p,
+.lines p {
+  overflow-wrap: anywhere;
+}
+
+.screen [data-tone="dim"] {
+  color: var(--text-faint);
+}
+
+.screen [data-tone="ok"] {
+  color: #7ee08a;
+}
+
+.screen [data-tone="warn"] {
+  color: #ffb066;
+}
+
+.entry {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.command {
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.command span,
+.promptLabel {
+  color: var(--red-text);
+  font-weight: 700;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.promptLabel {
+  flex: none;
+}
+
+.prompt input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  color: var(--text);
+}
+
+.prompt input::placeholder {
+  color: var(--text-faint);
+}
+
+.prompt input:focus-visible {
+  outline: none;
+}
+
+.prompt:focus-within {
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+
+/* Solved-challenge card */
+.flagCard {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1px solid var(--red);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: 0 0 24px rgba(255, 31, 31, 0.18);
+}
+
+.flagHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-text);
+}
+
+.rootFlag {
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.flag {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+  color: var(--text-dim);
+}
+
+.flag strong {
+  color: var(--red-text);
+  font-weight: 700;
+}
+
+.note {
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}

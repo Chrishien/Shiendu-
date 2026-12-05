@@ -1,0 +1,403 @@
+.hero {
+  /* How far the right-hand panel hangs down past the text into the next section. */
+  --overhang: 0px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding-top: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+@media (min-width: 961px) {
+  .hero {
+    --overhang: 9rem;
+  }
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  padding-bottom: 1.5rem;
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-quiet);
+  border-radius: 3px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.tagLive {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.tagLive i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.init {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-text);
+}
+
+.rule {
+  width: 3.5rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+/* Name */
+.name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.2rem + 4.4vw, 3.9rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.accent {
+  color: var(--red);
+  text-shadow: 0 0 28px rgba(255, 31, 31, 0.45);
+}
+
+.role {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.role span {
+  color: var(--red);
+}
+
+.bio {
+  max-width: 40rem;
+  margin-top: 1.6rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* Status line */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: min(100%, 41rem);
+  margin-top: 1.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.status > span:first-child {
+  color: var(--red-text);
+}
+
+.statusText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.9rem;
+  margin-left: 0.35rem;
+  vertical-align: -0.15rem;
+  background: var(--red);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.latency {
+  flex: none;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.transmission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.transmission > span {
+  margin-right: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Right-hand panel */
+.panel {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: calc(-1 * var(--overhang));
+  position: relative;
+  z-index: 1;
+}
+
+.panelBar,
+.engine {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.panelBar i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.feed {
+  position: relative;
+  min-height: 21rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+@media (min-width: 961px) {
+  .feed {
+    min-height: 27rem;
+  }
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Radar: a single sweep turning clockwise. */
+.radar {
+  --period: 6s;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.feed {
+  container-type: size;
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 calc(16cqmin - 1px),
+    rgba(255, 52, 52, 0.16) calc(16cqmin - 1px) 16cqmin
+  );
+}
+
+.axes {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 52, 52, 0.14), rgba(255, 52, 52, 0.14)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 52, 52, 0.14), rgba(255, 52, 52, 0.14)) 0 50% / 100% 1px no-repeat;
+}
+
+/* A square larger than the frame's diagonal, centred, so rotating it always covers the corners. */
+.sweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260cqmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 240deg,
+    rgba(255, 31, 31, 0.04) 240deg,
+    rgba(255, 31, 31, 0.28) 340deg,
+    rgba(255, 61, 61, 0.7) 359deg,
+    #ff3d3d 360deg
+  );
+  animation: sweep var(--period) linear infinite;
+}
+
+@keyframes sweep {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* Reduced motion: hold a still frame instead of spinning. */
+@media (prefers-reduced-motion: reduce) {
+  .sweep {
+    animation: none;
+    rotate: 40deg;
+  }
+}
+
+.corner {
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 0 solid var(--red);
+}
+
+.cornerTl {
+  top: 0.6rem;
+  left: 0.6rem;
+  border-width: 2px 0 0 2px;
+}
+
+.cornerTr {
+  top: 0.6rem;
+  right: 0.6rem;
+  border-width: 2px 2px 0 0;
+}
+
+.cornerBl {
+  bottom: 0.6rem;
+  left: 0.6rem;
+  border-width: 0 0 2px 2px;
+}
+
+.cornerBr {
+  bottom: 0.6rem;
+  right: 0.6rem;
+  border-width: 0 2px 2px 0;
+}
+
+.rec,
+.lock,
+.corner {
+  z-index: 2;
+}
+
+.rec {
+  position: absolute;
+  top: 1.1rem;
+  left: 1.4rem;
+  color: var(--red-text);
+}
+
+.lock {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.1rem;
+  color: var(--text-faint);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.facts > div {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.facts dt {
+  color: var(--text-faint);
+}
+
+.facts dd {
+  margin-top: 0.15rem;
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

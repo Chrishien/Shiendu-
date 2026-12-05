@@ -1,0 +1,28 @@
+/* Page-level rhythm: how the sections stack. Section internals live with each section. */
+.projects {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.lab {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+/* Terminal and vault sit side by side at equal height. */
+.labRow {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.skills {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+@media (max-width: 960px) {
+  .labRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

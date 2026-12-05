@@ -1,0 +1,147 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #0a0708;
+  --surface: #110b0c;
+  --surface-2: #170e10;
+  --surface-3: #1e1214;
+
+  --red: #ff1f1f;
+  --red-bright: #ff3d3d;
+  --red-text: #ff4a4a; /* red for small text; ≥5:1 on --bg */
+  --red-deep: #7a0d12;
+
+  --text: #f3eeee;
+  --text-dim: #c2b4b5;
+  --text-faint: #968485;
+
+  --line: rgba(255, 52, 52, 0.22);
+  --line-strong: rgba(255, 52, 52, 0.6);
+  --line-quiet: rgba(255, 255, 255, 0.08);
+
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --container: 1240px;
+  --gutter: clamp(1rem, 3vw, 1.75rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* clears the sticky header */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(60rem 30rem at 85% -5%, rgba(255, 31, 31, 0.09), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Browser surfaces that belong to the design ---------- */
+::selection {
+  background: var(--red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+input {
+  caret-color: var(--red-bright);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--red-deep) transparent;
+}
+
+/* ---------- Shared utilities ---------- */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

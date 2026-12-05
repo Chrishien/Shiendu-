@@ -1,0 +1,81 @@
+.panel {
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.title svg {
+  color: var(--red-text);
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 10px rgba(255, 31, 31, 0.7);
+}
+
+.toggle {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line-quiet);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition:
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.toggle:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+/* Wide screens fit everything, so there is nothing to expand. */
+@media (min-width: 900px) {
+  .panel[data-collapse="md"] .toggle {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .panel[data-collapse="lg"] .toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .panel[data-collapse="md"] .body[data-collapsed="true"] [data-extra="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .panel[data-collapse="lg"] .body[data-collapsed="true"] [data-extra="true"] {
+    display: none;
+  }
+}
